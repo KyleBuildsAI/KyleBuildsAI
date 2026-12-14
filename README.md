@@ -1,19 +1,21 @@
-# Kyle
+# Kyle | AI Engineer
 
-I'm an AI engineer in Los Angeles. I build tools that make it easier to see what a system is doing, from the way an AI agent splits up a task to the way Git tracks a change.
+I build AI systems in Python and TypeScript. My work focuses on multi-agent systems, computer vision, and the infrastructure behind model inference.
 
-**[Play SHIP IT](https://kylebuildsai.github.io/ship-it/)** &nbsp; / &nbsp; **[Explore HARD Summer lineups](https://hard-summer-genre-evolution.vercel.app/)**
+### [AI Factory Floor](https://github.com/KyleBuildsAI/ai-factory-floor) · Multi-agent orchestration
 
-## Selected work
+I built a visual workspace where you can follow a prompt from plan to final answer. A manager agent assigns subtasks to specialists and combines their outputs. Convex stores the task state, and a PixiJS interface shows each handoff as it happens.
 
-**[SHIP IT](https://github.com/KyleBuildsAI/ship-it)**  
-Learn Git in a 3D workspace. Each command changes a simulated repository. The game checks the resulting state, so different solutions can pass the same mission. [See how the tests work](https://github.com/KyleBuildsAI/ship-it/blob/main/src/game/missions/predicates.test.ts).
+[Task planning](https://github.com/KyleBuildsAI/ai-factory-floor/blob/main/convex/factory/agentOperations.ts#L155-L236) · [Result synthesis](https://github.com/KyleBuildsAI/ai-factory-floor/blob/main/convex/factory/agentOperations.ts#L365-L411)
 
-**[AI Factory Floor](https://github.com/KyleBuildsAI/ai-factory-floor)**  
-Watch a team of AI agents work through a prompt. A manager divides the task, assigns specialists, and combines their results. I used TypeScript, Convex, and PixiJS to show each handoff. [Read the orchestration code](https://github.com/KyleBuildsAI/ai-factory-floor/blob/main/convex/factory/agentOperations.ts).
+### [Depth Stream](https://github.com/KyleBuildsAI/depth-stream) · Computer vision
 
-**[Depth Stream](https://github.com/KyleBuildsAI/depth-stream)**  
-A Python API that estimates relative depth from a single image. FastAPI handles uploads and batches, and PyTorch runs the model and scales the depth map to the image. [Inspect the inference pipeline](https://github.com/KyleBuildsAI/depth-stream/blob/main/depth_stream/estimator.py).
+I built a FastAPI service that turns a single image into a relative depth map using Depth Anything V2. It caches models by size and supports half-precision inference on CUDA. To compare latency across model sizes, the benchmark runs three warmups and times 20 predictions per model.
 
-**[HARD Summer](https://github.com/KyleBuildsAI/visual-analytics-demo-hard-summer)**  
-I wanted to know how the sound of a festival I attend has changed. I used Claude Code to research 11 lineups and built interactive charts that let you trace each genre back to the artists on the bill. [Browse the data](https://github.com/KyleBuildsAI/visual-analytics-demo-hard-summer/blob/main/src/data/lineups.ts).
+[PyTorch inference](https://github.com/KyleBuildsAI/depth-stream/blob/main/depth_stream/estimator.py#L16-L64) · [Model cache](https://github.com/KyleBuildsAI/depth-stream/blob/main/depth_stream/models.py#L19-L50) · [Latency benchmark](https://github.com/KyleBuildsAI/depth-stream/blob/main/scripts/benchmark.py#L24-L58)
+
+### [Homelab AI Stack](https://github.com/KyleBuildsAI/homelab-ai-stack) · LLM infrastructure
+
+I built a Python gateway for serving local models with LiteLLM and Ollama. A short chat and a long document can each count as one request, so the gateway tracks both requests and tokens per minute for each API key. It also logs latency and estimated cost.
+
+[Request handling](https://github.com/KyleBuildsAI/homelab-ai-stack/blob/main/gateway/router.py#L74-L145) · [Redis rate limits](https://github.com/KyleBuildsAI/homelab-ai-stack/blob/main/gateway/rate_limiter.py#L177-L226)
